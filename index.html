@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bonu's Korean BTS &amp; BT21 World 💜</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14'>💜</text></svg>" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="scroll-bora-bar" aria-hidden="true">
+        <div class="scroll-bora-fill" id="scrollBoraFill"></div>
+    </div>
+    <div class="scroll-bunny-runner" id="scrollBunnyRunner" aria-hidden="true">🐰</div>
+
+    <div id="bt21-bg-layer" aria-hidden="true">
+        <span class="bg-float-sticker s1">💜</span>
+        <span class="bg-float-sticker s2">🐨</span>
+        <span class="bg-float-sticker s3">🦙</span>
+        <span class="bg-float-sticker s4">🍪</span>
+        <span class="bg-float-sticker s5">🦄</span>
+        <span class="bg-float-sticker s6">🐶</span>
+        <span class="bg-float-sticker s7">❤️</span>
+        <span class="bg-float-sticker s8">🐰</span>
+        <span class="bg-float-sticker s9">✨</span>
+        <span class="bg-float-sticker s10">🎤</span>
+    </div>
+
+    <div id="pop-layer" aria-hidden="true"></div>
+    <div id="hearts-layer" aria-hidden="true"></div>
+
+    <main class="bora-container">
+        <div class="live-sync-bar" id="liveSyncBar">
+            <span class="sync-status-pill" id="supabaseStatusBadge">🟣 Auto-Saved Locally (Firebase Ready)</span>
+            <button type="button" class="mini-btn" id="syncNowBtn">💾 Save Now</button>
+            <button type="button" class="mini-btn" id="toggleEditModeBtn">✏️ Edit Mode: ON</button>
+        </div>
+
+        <header class="bora-hero" id="heroSection">
+            <div class="top-badge" contenteditable="true" data-edit-key="topBadge">💜 보라해 • KOREAN SCRAPBOOK FOR BONU</div>
+            <div class="bt21-crew-strip">
+                <span class="crew-pill" contenteditable="true" data-edit-key="crew0">🐨 KOYA</span>
+                <span class="crew-pill" contenteditable="true" data-edit-key="crew1">🦙 RJ</span>
+                <span class="crew-pill" contenteditable="true" data-edit-key="crew2">🍪 SHOOKY</span>
+                <span class="crew-pill" contenteditable="true" data-edit-key="crew3">🦄 MANG</span>
+                <span class="crew-pill" contenteditable="true" data-edit-key="crew4">🐶 CHIMMY</span>
+                <span class="crew-pill" contenteditable="true" data-edit-key="crew5">❤️ TATA</span>
+                <span class="crew-pill" contenteditable="true" data-edit-key="crew6">🐰 COOKY</span>
+            </div>
+            <h1 contenteditable="true" data-edit-key="heroTitle">Bonu's Little Bora World</h1>
+            <p class="subtitle" contenteditable="true" data-edit-key="heroSubtitle">Korean cafe vibes, BT21 characters, BTS memories, cake baking, doodles &amp; mini-games—all for Bonu.</p>
+        </header>
+
+        <section class="sticker-row" id="shortcutsSection" aria-label="BT21 Game Shortcuts">
+            <button type="button" class="sticker-wrap tilt-left game-shortcut" data-target="boraRunnerCard">
+                <img src="bt21-images/Screenshot%202026-12-16%20133746.png" alt="BT21 Character 1" class="char-sticker" loading="lazy" />
+                <span class="sticker-tag" contenteditable="true" data-edit-key="sticker1Tag">BT21 Cutie #1</span>
+                <span class="sticker-hint" contenteditable="true" data-edit-key="sticker1Hint">Tap for Bora Runner 🏃</span>
+            </button>
+
+            <button type="button" class="sticker-wrap tilt-right game-shortcut" data-target="colourGameCard">
+                <img src="bt21-images/Screenshot%202026-12-16%20133758.png" alt="BT21 Character 2" class="char-sticker wide-sticker" loading="lazy" />
+                <span class="sticker-tag" contenteditable="true" data-edit-key="sticker2Tag">Sibling Duo</span>
+                <span class="sticker-hint" contenteditable="true" data-edit-key="sticker2Hint">Tap to Colour BT21 🖍️</span>
+            </button>
+
+            <button type="button" class="sticker-wrap tilt-left-small game-shortcut" data-target="miniGamesSection">
+                <img src="bt21-images/Screenshot%202026-12-16%20133921.png" alt="BT21 Character 3" class="char-sticker" loading="lazy" />
+                <span class="sticker-tag" contenteditable="true" data-edit-key="sticker3Tag">BT21 Cutie #3</span>
+                <span class="sticker-hint" contenteditable="true" data-edit-key="sticker3Hint">Tap for Mini-Games 🎮</span>
+            </button>
+        </section>
+
+        <section class="section-card" id="jukeboxSection">
+            <span class="korean-tag" contenteditable="true" data-edit-key="jukeboxTag">🎧 방탄 플레이리스트 • BTS MUSIC</span>
+            <h2 contenteditable="true" data-edit-key="jukeboxTitle">Bonu's BTS Jukebox</h2>
+            <p class="hint-text" contenteditable="true" data-edit-key="jukeboxHint">Plays btsmusic/BTS_-_Young_Forever_(mp3.pm).mp3 — or pick any MP3 file as a backup:</p>
+
+            <div class="track-selector-row" id="trackSelectorRow">
+                <button
+                    type="button"
+                    class="track-chip active"
+                    data-src="btsmusic/BTS_-_Young_Forever_(mp3.pm).mp3"
+                    data-title="Young Forever • BTS"
+                >
+                    💜 Young Forever
+                </button>
+                <button type="button" class="mini-btn" id="pickLocalAudioBtn">📂 Pick Local MP3</button>
+                <input type="file" id="localAudioInput" accept="audio/*" class="hidden" />
+            </div>
+
+            <audio id="bgMusic" src="btsmusic/BTS_-_Young_Forever_(mp3.pm).mp3" loop preload="metadata"></audio>
+
+            <div class="audio-deck">
+                <span class="track-badge" id="currentTrackLabel" contenteditable="true" data-edit-key="trackLabel">🎧 Young Forever • BTS</span>
+                <button type="button" id="musicToggleBtn" class="bora-btn">🎵 Play Song</button>
+                <label class="volume-control">
+                    Vol <span id="volumePercent">60</span>%
+                    <input type="range" id="musicVolumeSlider" min="0" max="100" value="60" />
+                </label>
+            </div>
+            <p class="game-feedback-box audio-status-note" id="audioStatusMsg" contenteditable="true" data-edit-key="audioStatus">Click "Play Song" to start music.</p>
+        </section>
+
+        <section class="section-card" id="btsWallSection">
+            <span class="korean-tag" contenteditable="true" data-edit-key="btsWallTag">💜 방탄소년단 • BTS GALLERY</span>
+            <h2 contenteditable="true" data-edit-key="btsWallTitle">Bonu's BTS Wall</h2>
+            <p class="hint-text" contenteditable="true" data-edit-key="btsWallHint">Tap any BTS photo to zoom in, double-tap for a purple heart, or tap any caption to edit live!</p>
+
+            <div class="bts-strip-grid">
+                <figure class="bts-frame">
+                    <img src="bts-images/Screenshot%202026-12-16%20131001.png" alt="BTS Photo 1" class="zoomable" loading="lazy" />
+                    <figcaption contenteditable="true" data-edit-key="btsCap0">Borahae 💜</figcaption>
+                </figure>
+                <figure class="bts-frame">
+                    <img src="bts-images/Screenshot%202026-12-16%20131014.png" alt="BTS Photo 2" class="zoomable" loading="lazy" />
+                    <figcaption contenteditable="true" data-edit-key="btsCap1">Purple Magic ✨</figcaption>
+                </figure>
+                <figure class="bts-frame">
+                    <img src="bts-images/Screenshot%202026-12-16%20131027.png" alt="BTS Photo 3" class="zoomable" loading="lazy" />
+                    <figcaption contenteditable="true" data-edit-key="btsCap2">7 Stars 🎤</figcaption>
+                </figure>
+                <figure class="bts-frame">
+                    <img src="bts-images/Screenshot%202026-12-16%20131038.png" alt="BTS Photo 4" class="zoomable" loading="lazy" />
+                    <figcaption contenteditable="true" data-edit-key="btsCap3">ARMY Vibe 🌸</figcaption>
+                </figure>
+                <figure class="bts-frame">
+                    <img src="bts-images/Screenshot%202026-12-16%20131052.png" alt="BTS Photo 5" class="zoomable" loading="lazy" />
+                    <figcaption contenteditable="true" data-edit-key="btsCap4">Young Forever 🎶</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section-card" id="bondQuizSection">
+            <span class="korean-tag" contenteditable="true" data-edit-key="bondQuizTag">💌 우리의 추억 • HOW WELL DO WE KNOW EACH OTHER?</span>
+            <h2 contenteditable="true" data-edit-key="bondQuizTitle">How Well Do We Both Know Each Other, Bonu?</h2>
+            <p class="hint-text" contenteditable="true" data-edit-key="bondQuizHint">Let's see how well you remember our first trip to Garpanchkot, our habits &amp; our bond!</p>
+
+            <form class="quiz-test-form" id="bondTestForm">
+                <div class="quiz-q-card">
+                    <div class="quiz-q-title" contenteditable="true" data-edit-key="bq0">1. Where was our very first trip together?</div>
+                    <div class="quiz-choices">
+                        <label class="quiz-radio-option"><input type="radio" name="b0" value="0" /><span contenteditable="true" data-edit-key="bq0_o0">Darjeeling</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b0" value="1" /><span contenteditable="true" data-edit-key="bq0_o1">Garpanchkot</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b0" value="2" /><span contenteditable="true" data-edit-key="bq0_o2">Puri</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b0" value="3" /><span contenteditable="true" data-edit-key="bq0_o3">Shantiniketan</span></label>
+                    </div>
+                    <p class="quiz-item-feedback" id="fb-b0"></p>
+                </div>
+
+                <div class="quiz-q-card">
+                    <div class="quiz-q-title" contenteditable="true" data-edit-key="bq1">2. What is my favourite nickname to call you?</div>
+                    <div class="quiz-choices">
+                        <label class="quiz-radio-option"><input type="radio" name="b1" value="0" /><span contenteditable="true" data-edit-key="bq1_o0">Bonu</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b1" value="1" /><span contenteditable="true" data-edit-key="bq1_o1">Madam Ji</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b1" value="2" /><span contenteditable="true" data-edit-key="bq1_o2">Noobita</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b1" value="3" /><span contenteditable="true" data-edit-key="bq1_o3">Chotu</span></label>
+                    </div>
+                    <p class="quiz-item-feedback" id="fb-b1"></p>
+                </div>
+
+                <div class="quiz-q-card">
+                    <div class="quiz-q-title" contenteditable="true" data-edit-key="bq2">3. What happens almost every time we hang out?</div>
+                    <div class="quiz-choices">
+                        <label class="quiz-radio-option"><input type="radio" name="b2" value="0" /><span contenteditable="true" data-edit-key="bq2_o0">Complete silence for 3 hours</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b2" value="1" /><span contenteditable="true" data-edit-key="bq2_o1">Snacks, photos &amp; non-stop roasting each other</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b2" value="2" /><span contenteditable="true" data-edit-key="bq2_o2">Watching Horror Movies</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b2" value="3" /><span contenteditable="true" data-edit-key="bq2_o3">Going to bed immediately</span></label>
+                    </div>
+                    <p class="quiz-item-feedback" id="fb-b2"></p>
+                </div>
+
+                <div class="quiz-q-card">
+                    <div class="quiz-q-title" contenteditable="true" data-edit-key="bq3">4. Who takes longer to get ready before going out?</div>
+                    <div class="quiz-choices">
+                        <label class="quiz-radio-option"><input type="radio" name="b3" value="0" /><span contenteditable="true" data-edit-key="bq3_o0">Obviously Bonu</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b3" value="1" /><span contenteditable="true" data-edit-key="bq3_o1">Me (never)</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b3" value="2" /><span contenteditable="true" data-edit-key="bq3_o2">Both of us in 30 seconds</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b3" value="3" /><span contenteditable="true" data-edit-key="bq3_o3">We don't know</span></label>
+                    </div>
+                    <p class="quiz-item-feedback" id="fb-b3"></p>
+                </div>
+
+                <div class="quiz-q-card">
+                    <div class="quiz-q-title" contenteditable="true" data-edit-key="bq4">5. Who always has your back no matter what?</div>
+                    <div class="quiz-choices">
+                        <label class="quiz-radio-option"><input type="radio" name="b4" value="0" /><span contenteditable="true" data-edit-key="bq4_o0">Random strangers</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b4" value="1" /><span contenteditable="true" data-edit-key="bq4_o1">Your sibling, 100% always 💜</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b4" value="2" /><span contenteditable="true" data-edit-key="bq4_o2">Only on leap years</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="b4" value="3" /><span contenteditable="true" data-edit-key="bq4_o3">Nobody</span></label>
+                    </div>
+                    <p class="quiz-item-feedback" id="fb-b4"></p>
+                </div>
+
+                <div class="quiz-actions">
+                    <button type="submit" class="bora-btn">CHECK BOND SCORE 💜</button>
+                    <button type="button" class="mini-btn" id="resetBondQuizBtn">Reset</button>
+                </div>
+                <div class="quiz-summary hidden" id="bondQuizSummary"></div>
+            </form>
+        </section>
+
+        <section class="section-card" id="btsQuizSection">
+            <span class="korean-tag" contenteditable="true" data-edit-key="btsQuizTag">🎤 방탄 퀴즈 • BTS &amp; BT21 TRIVIA</span>
+            <h2 contenteditable="true" data-edit-key="btsQuizTitle">BTS &amp; BT21 Fun Quiz</h2>
+            <p class="hint-text" contenteditable="true" data-edit-key="btsQuizHint">Quick purple trivia for Bonu:</p>
+
+            <form class="quiz-test-form" id="btsTestForm">
+                <div class="quiz-q-card">
+                    <div class="quiz-q-title" contenteditable="true" data-edit-key="kq0">1. What does "Borahae" (보라해) mean?</div>
+                    <div class="quiz-choices">
+                        <label class="quiz-radio-option"><input type="radio" name="k0" value="0" /><span contenteditable="true" data-edit-key="kq0_o0">See you later</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="k0" value="1" /><span contenteditable="true" data-edit-key="kq0_o1">I purple you (trust &amp; love forever)</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="k0" value="2" /><span contenteditable="true" data-edit-key="kq0_o2">Good night</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="k0" value="3" /><span contenteditable="true" data-edit-key="kq0_o3">So spicy</span></label>
+                    </div>
+                    <p class="quiz-item-feedback" id="fb-k0"></p>
+                </div>
+
+                <div class="quiz-q-card">
+                    <div class="quiz-q-title" contenteditable="true" data-edit-key="kq1">2. How many members are in BTS?</div>
+                    <div class="quiz-choices">
+                        <label class="quiz-radio-option"><input type="radio" name="k1" value="0" /><span contenteditable="true" data-edit-key="kq1_o0">5</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="k1" value="1" /><span contenteditable="true" data-edit-key="kq1_o1">6</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="k1" value="2" /><span contenteditable="true" data-edit-key="kq1_o2">7</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="k1" value="3" /><span contenteditable="true" data-edit-key="kq1_o3">8</span></label>
+                    </div>
+                    <p class="quiz-item-feedback" id="fb-k1"></p>
+                </div>
+
+                <div class="quiz-q-card">
+                    <div class="quiz-q-title" contenteditable="true" data-edit-key="kq2">3. Which BT21 character is the pink bunny?</div>
+                    <div class="quiz-choices">
+                        <label class="quiz-radio-option"><input type="radio" name="k2" value="0" /><span contenteditable="true" data-edit-key="kq2_o0">Cooky</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="k2" value="1" /><span contenteditable="true" data-edit-key="kq2_o1">RJ</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="k2" value="2" /><span contenteditable="true" data-edit-key="kq2_o2">Chimmy</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="k2" value="3" /><span contenteditable="true" data-edit-key="kq2_o3">Koya</span></label>
+                    </div>
+                    <p class="quiz-item-feedback" id="fb-k2"></p>
+                </div>
+
+                <div class="quiz-q-card">
+                    <div class="quiz-q-title" contenteditable="true" data-edit-key="kq3">4. Which BT21 character has a heart-shaped head?</div>
+                    <div class="quiz-choices">
+                        <label class="quiz-radio-option"><input type="radio" name="k3" value="0" /><span contenteditable="true" data-edit-key="kq3_o0">Mang</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="k3" value="1" /><span contenteditable="true" data-edit-key="kq3_o1">Shooky</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="k3" value="2" /><span contenteditable="true" data-edit-key="kq3_o2">Tata</span></label>
+                        <label class="quiz-radio-option"><input type="radio" name="k3" value="3" /><span contenteditable="true" data-edit-key="kq3_o3">Van</span></label>
+                    </div>
+                    <p class="quiz-item-feedback" id="fb-k3"></p>
+                </div>
+
+                <div class="quiz-actions">
+                    <button type="submit" class="bora-btn">SUBMIT BTS QUIZ 🎤</button>
+                    <button type="button" class="mini-btn" id="resetBtsQuizBtn">Reset</button>
+                </div>
+                <div class="quiz-summary hidden" id="btsQuizSummary"></div>
+            </form>
+        </section>
+
+        <section class="section-card" id="miniGamesSection">
+            <span class="korean-tag" contenteditable="true" data-edit-key="gamesTag">🎮 귀여운 미니게임 • KOREAN, BTS &amp; BT21 MINI-GAMES</span>
+            <h2 contenteditable="true" data-edit-key="gamesTitle">Cute Mini-Games for Bonu</h2>
+            <p class="hint-text" contenteditable="true" data-edit-key="gamesHint">Play Bora Runner, Lightstick Rhythm, Memory Flip, Bora Fortune Wheel plus Cake, Colour, Bungeoppang, Catch BT21, Heart Pop &amp; Cafe Match!</p>
+
+            <div class="games-two-col">
+                <div class="game-subcard" id="boraRunnerCard">
+                    <div class="subcard-head">
+                        <h3 contenteditable="true" data-edit-key="gameRunnerTitle">🏃 BT21 Bora Runner</h3>
+                        <span class="stat-pill">Score: <strong id="runnerScore">0</strong> • Best: <strong id="runnerBest">0</strong></span>
+                    </div>
+                    <p class="subcard-desc" contenteditable="true" data-edit-key="gameRunnerDesc">Pick your runner, jump over obstacles (Space / Up / Tap Jump), and collect 💜 &amp; ✨!</p>
+
+                    <div class="runner-picker-row" id="runnerPickerRow">
+                        <button type="button" class="runner-char-btn active" data-runner="🐰">🐰 Cooky</button>
+                        <button type="button" class="runner-char-btn" data-runner="❤️">❤️ Tata</button>
+                        <button type="button" class="runner-char-btn" data-runner="🐶">🐶 Chimmy</button>
+                        <button type="button" class="runner-char-btn" data-runner="🎤">🎤 BTS Star</button>
+                    </div>
+
+                    <div class="runner-track" id="runnerTrack">
+                        <div class="runner-sky-hint" id="runnerTrackOverlay">Tap "Start Run" to dash!</div>
+                        <div class="runner-player" id="runnerPlayer">🐰</div>
+                        <div class="runner-ground"></div>
+                    </div>
+
+                    <div class="subcard-actions">
+                        <button type="button" class="bora-btn" id="startRunnerBtn">▶️ Start Run</button>
+                        <button type="button" class="mini-btn" id="jumpRunnerBtn">⬆️ Jump</button>
+                    </div>
+                    <p class="game-feedback-box" id="runnerStatusMsg" contenteditable="true" data-edit-key="gameRunnerMsg">Hop over boba &amp; mic stands for Bora points!</p>
+                </div>
+
+                <div class="game-subcard" id="rhythmGameCard">
+                    <div class="subcard-head">
+                        <h3 contenteditable="true" data-edit-key="gameRhythmTitle">🎤 Purple Lightstick Rhythm</h3>
+                        <span class="stat-pill">Streak: <strong id="rhythmStreak">0</strong> • Best: <strong id="rhythmBest">0</strong></span>
+                    </div>
+                    <p class="subcard-desc" contenteditable="true" data-edit-key="gameRhythmDesc">Tap the glowing lane button (or keys 1–4) when the beat reaches the purple line!</p>
+
+                    <div class="rhythm-stage" id="rhythmStage">
+                        <div class="rhythm-hit-line"></div>
+                    </div>
+
+                    <div class="rhythm-pad-row">
+                        <button type="button" class="rhythm-pad-btn" data-lane="0">💜 1</button>
+                        <button type="button" class="rhythm-pad-btn" data-lane="1">🐰 2</button>
+                        <button type="button" class="rhythm-pad-btn" data-lane="2">🎤 3</button>
+                        <button type="button" class="rhythm-pad-btn" data-lane="3">✨ 4</button>
+                    </div>
+
+                    <div class="subcard-actions">
+                        <button type="button" class="bora-btn" id="startRhythmBtn">🎶 Start Beat</button>
+                        <button type="button" class="mini-btn" id="stopRhythmBtn">Stop</button>
+                    </div>
+                    <p class="game-feedback-box" id="rhythmStatusMsg" contenteditable="true" data-edit-key="gameRhythmMsg">Hit the beat right on the line, Bonu!</p>
+                </div>
+
+                <div class="game-subcard" id="memoryFlipCard">
+                    <div class="subcard-head">
+                        <h3 contenteditable="true" data-edit-key="gameMemoryTitle">🃏 Garpanchkot &amp; BT21 Flip</h3>
+                        <span class="stat-pill">Moves: <strong id="memoryMoves">0</strong> • Best: <strong id="memoryBest">--</strong></span>
+                    </div>
+                    <p class="subcard-desc" contenteditable="true" data-edit-key="gameMemoryDesc">Flip two cards to match all 6 BTS, BT21, Garpanchkot &amp; cafe pairs!</p>
+
+                    <div class="memory-grid" id="memoryGrid"></div>
+
+                    <div class="subcard-actions">
+                        <button type="button" class="bora-btn" id="resetMemoryBtn">🔀 Shuffle Cards</button>
+                    </div>
+                    <p class="game-feedback-box" id="memoryStatusMsg" contenteditable="true" data-edit-key="gameMemoryMsg">Find all matching pairs for Bonu!</p>
+                </div>
+
+                <div class="game-subcard" id="fortuneWheelCard">
+                    <div class="subcard-head">
+                        <h3 contenteditable="true" data-edit-key="gameWheelTitle">🎡 Bora Fortune &amp; Mood Spin</h3>
+                        <span class="stat-pill">Spins: <strong id="wheelSpinsCount">0</strong></span>
+                    </div>
+                    <p class="subcard-desc" contenteditable="true" data-edit-key="gameWheelDesc">Spin for a fun BTS/BT21 mood, Korean cafe treat, or sibling hangout idea!</p>
+
+                    <div class="wheel-display-box" id="wheelResultBox">💜 Tap "Spin Bora Wheel" for today's vibe!</div>
+
+                    <div class="subcard-actions">
+                        <button type="button" class="bora-btn" id="spinWheelBtn">🎡 Spin Bora Wheel</button>
+                    </div>
+                    <p class="game-feedback-box" id="wheelStatusMsg" contenteditable="true" data-edit-key="gameWheelMsg">Good luck &amp; Borahae energy only!</p>
+                </div>
+
+                <div class="game-subcard" id="cakeGameCard">
+                    <div class="subcard-head">
+                        <h3 contenteditable="true" data-edit-key="game1Title">🎂 Korean Cafe Cake Maker</h3>
+                        <span class="stat-pill">Baked: <strong id="cakesBakedCount">0</strong></span>
+                    </div>
+                    <p class="subcard-desc" contenteditable="true" data-edit-key="game1Desc">Pick sponge, cream &amp; toppings, then click Bake &amp; Serve!</p>
+
+                    <div class="cake-stage">
+                        <div class="cake-toppings-row" id="cakeToppingsDisplay">✨</div>
+                        <div class="cake-cream-layer" id="cakeCreamLayer"></div>
+                        <div class="cake-sponge-layer" id="cakeSpongeLayer">💜</div>
+                        <div class="cake-plate"></div>
+                    </div>
+
+                    <div class="cake-controls">
+                        <div class="cake-group">
+                            <span class="cake-label">Sponge:</span>
+                            <button type="button" class="cake-opt active" data-type="sponge" data-val="#c084fc" data-name="Bora Taro">💜 Taro</button>
+                            <button type="button" class="cake-opt" data-type="sponge" data-val="#f9a8d4" data-name="Strawberry">🍓 Berry</button>
+                            <button type="button" class="cake-opt" data-type="sponge" data-val="#fde68a" data-name="Vanilla">🌼 Vanilla</button>
+                            <button type="button" class="cake-opt" data-type="sponge" data-val="#78350f" data-name="Choco">🍫 Choco</button>
+                        </div>
+
+                        <div class="cake-group">
+                            <span class="cake-label">Cream:</span>
+                            <button type="button" class="cake-opt active" data-type="cream" data-val="#f3e8ff" data-name="Lavender">🪻 Lavender</button>
+                            <button type="button" class="cake-opt" data-type="cream" data-val="#fff1f2" data-name="Cream">🤍 Cream</button>
+                            <button type="button" class="cake-opt" data-type="cream" data-val="#fbcfe8" data-name="Pink Glaze">🩷 Pink</button>
+                        </div>
+
+                        <div class="cake-group">
+                            <span class="cake-label">Toppings:</span>
+                            <button type="button" class="topping-opt" data-emoji="💜">💜</button>
+                            <button type="button" class="topping-opt" data-emoji="🐰">🐰</button>
+                            <button type="button" class="topping-opt" data-emoji="🍓">🍓</button>
+                            <button type="button" class="topping-opt" data-emoji="🕯️">🕯️</button>
+                            <button type="button" class="topping-opt" data-emoji="✨">✨</button>
+                        </div>
+                    </div>
+
+                    <div class="subcard-actions">
+                        <button type="button" class="bora-btn" id="serveCakeBtn">🍰 Bake &amp; Serve</button>
+                        <button type="button" class="mini-btn" id="resetCakeBtn">Reset</button>
+                    </div>
+                    <p class="game-feedback-box" id="cakeResultMsg" contenteditable="true" data-edit-key="game1Msg">Make a cute cake for Bonu!</p>
+                </div>
+
+                <div class="game-subcard" id="colourGameCard">
+                    <div class="subcard-head">
+                        <h3 contenteditable="true" data-edit-key="game2Title">🖍️ Colour BT21 Characters</h3>
+                        <span class="stat-pill" id="colourCharLabel">Tata ❤️</span>
+                    </div>
+                    <p class="subcard-desc" contenteditable="true" data-edit-key="game2Desc">Choose a character &amp; colour dot, then tap parts to paint!</p>
+
+                    <div class="colour-char-tabs" id="colourCharTabs">
+                        <button type="button" class="char-tab active" data-char="tata">❤️ Tata</button>
+                        <button type="button" class="char-tab" data-char="cooky">🐰 Cooky</button>
+                        <button type="button" class="char-tab" data-char="chimmy">🐶 Chimmy</button>
+                    </div>
+
+                    <div class="colour-palette-row" id="colourPaletteRow">
+                        <button type="button" class="paint-dot active" data-paint="#ef4444" style="background:#ef4444;"></button>
+                        <button type="button" class="paint-dot" data-paint="#f472b6" style="background:#f472b6;"></button>
+                        <button type="button" class="paint-dot" data-paint="#facc15" style="background:#facc15;"></button>
+                        <button type="button" class="paint-dot" data-paint="#a855f7" style="background:#a855f7;"></button>
+                        <button type="button" class="paint-dot" data-paint="#3b82f6" style="background:#3b82f6;"></button>
+                        <button type="button" class="paint-dot" data-paint="#ffffff" style="background:#ffffff;"></button>
+                    </div>
+
+                    <div class="bt21-svg-stage">
+                        <svg id="svg-tata" class="bt21-colour-svg" viewBox="0 0 220 200">
+                            <rect class="paintable" x="0" y="0" width="220" height="200" rx="16" fill="#faf5ff" />
+                            <rect class="paintable" x="82" y="112" width="56" height="62" rx="22" fill="#e2e8f0" stroke="#2e1f3e" stroke-width="3" />
+                            <path class="paintable" d="M110 116 C65 88 48 52 72 34 C90 22 106 36 110 48 C114 36 130 22 148 34 C172 52 155 88 110 116 Z" fill="#ffffff" stroke="#2e1f3e" stroke-width="3" />
+                            <circle class="paintable" cx="96" cy="135" r="6" fill="#ffffff" stroke="#2e1f3e" stroke-width="2" />
+                            <circle class="paintable" cx="124" cy="135" r="6" fill="#ffffff" stroke="#2e1f3e" stroke-width="2" />
+                            <circle class="paintable" cx="110" cy="154" r="6" fill="#ffffff" stroke="#2e1f3e" stroke-width="2" />
+                            <circle cx="94" cy="68" r="4" fill="#2e1f3e" />
+                            <circle cx="126" cy="68" r="4" fill="#2e1f3e" />
+                            <ellipse cx="110" cy="82" rx="8" ry="5" fill="#fbbf24" stroke="#2e1f3e" stroke-width="2" />
+                        </svg>
+
+                        <svg id="svg-cooky" class="bt21-colour-svg hidden" viewBox="0 0 220 200">
+                            <rect class="paintable" x="0" y="0" width="220" height="200" rx="16" fill="#fdf2f8" />
+                            <rect class="paintable" x="74" y="16" width="24" height="64" rx="12" fill="#ffffff" stroke="#2e1f3e" stroke-width="3" />
+                            <path class="paintable" d="M122 20 C138 14 156 26 150 48 L140 76 L120 72 Z" fill="#ffffff" stroke="#2e1f3e" stroke-width="3" />
+                            <ellipse class="paintable" cx="110" cy="105" rx="48" ry="42" fill="#ffffff" stroke="#2e1f3e" stroke-width="3" />
+                            <rect class="paintable" x="80" y="142" width="60" height="44" rx="20" fill="#e2e8f0" stroke="#2e1f3e" stroke-width="3" />
+                            <line x1="84" y1="90" x2="100" y2="94" stroke="#2e1f3e" stroke-width="3" stroke-linecap="round" />
+                            <line x1="120" y1="94" x2="136" y2="88" stroke="#2e1f3e" stroke-width="3" stroke-linecap="round" />
+                            <circle cx="93" cy="103" r="4" fill="#2e1f3e" />
+                            <circle cx="127" cy="103" r="4" fill="#2e1f3e" />
+                            <polygon points="110,110 105,116 115,116" fill="#f43f5e" />
+                        </svg>
+
+                        <svg id="svg-chimmy" class="bt21-colour-svg hidden" viewBox="0 0 220 200">
+                            <rect class="paintable" x="0" y="0" width="220" height="200" rx="16" fill="#fefce8" />
+                            <ellipse class="paintable" cx="58" cy="102" rx="16" ry="28" fill="#1e293b" stroke="#2e1f3e" stroke-width="3" />
+                            <ellipse class="paintable" cx="162" cy="102" rx="16" ry="28" fill="#1e293b" stroke="#2e1f3e" stroke-width="3" />
+                            <circle class="paintable" cx="110" cy="92" r="52" fill="#ffffff" stroke="#2e1f3e" stroke-width="3" />
+                            <circle class="paintable" cx="110" cy="96" r="38" fill="#ffffff" stroke="#2e1f3e" stroke-width="2.5" />
+                            <rect class="paintable" x="78" y="138" width="64" height="46" rx="20" fill="#ffffff" stroke="#2e1f3e" stroke-width="3" />
+                            <circle cx="96" cy="90" r="4" fill="#2e1f3e" />
+                            <circle cx="124" cy="90" r="4" fill="#2e1f3e" />
+                            <circle cx="110" cy="101" r="4.5" fill="#2e1f3e" />
+                            <path d="M104 111 Q110 124 116 111 Z" fill="#f43f5e" />
+                        </svg>
+                    </div>
+
+                    <div class="subcard-actions">
+                        <button type="button" class="bora-btn" id="finishColourBtn">✨ Finish Art</button>
+                        <button type="button" class="mini-btn" id="resetColourBtn">Reset</button>
+                    </div>
+                    <p class="game-feedback-box" id="colourStatusMsg" contenteditable="true" data-edit-key="game2Msg">Tap a colour &amp; paint BT21!</p>
+                </div>
+
+                <div class="game-subcard">
+                    <div class="subcard-head">
+                        <h3 contenteditable="true" data-edit-key="game3Title">🐟 Korean Bungeoppang Flip</h3>
+                        <span class="stat-pill">Combo: <strong id="snackCombo">0</strong> • Best: <strong id="snackBest">0</strong></span>
+                    </div>
+                    <p class="subcard-desc" contenteditable="true" data-edit-key="game3Desc">Tap Flip Snack when the meter reaches the purple sweet spot (38%–62%).</p>
+
+                    <div class="snack-meter-box">
+                        <div class="snack-bar">
+                            <div class="snack-sweet-zone"></div>
+                            <div class="snack-needle" id="snackNeedle"></div>
+                        </div>
+                        <div class="snack-readout">Heat: <strong id="snackHeat">0%</strong> 🥟</div>
+                    </div>
+
+                    <div class="subcard-actions">
+                        <button type="button" class="bora-btn" id="snackActionBtn">Start Grill</button>
+                        <button type="button" class="mini-btn" id="snackResetBtn">Reset</button>
+                    </div>
+                    <p class="game-feedback-box" id="snackStatusMsg" contenteditable="true" data-edit-key="game3Msg">Grill sweet red-bean &amp; custard fish cakes!</p>
+                </div>
+
+                <div class="game-subcard">
+                    <div class="subcard-head">
+                        <h3 contenteditable="true" data-edit-key="game4Title">🐰 Catch BT21 Squad (15s)</h3>
+                        <span class="stat-pill">Score: <strong id="tapScore">0</strong> • Best: <strong id="tapBest">0</strong></span>
+                    </div>
+                    <p class="subcard-desc" contenteditable="true" data-edit-key="game4Desc">Tap BT21 cuties &amp; purple hearts fast before time runs out!</p>
+
+                    <div class="tap-timer-bar">⏱️ Time Left: <strong id="tapTimer">15</strong>s</div>
+
+                    <div class="tap-arena" id="tapArena">
+                        <span class="arena-hint">Press "Start 15s Game" to play!</span>
+                    </div>
+
+                    <div class="subcard-actions">
+                        <button type="button" class="bora-btn" id="startTapGameBtn">🎮 Start 15s Game</button>
+                    </div>
+                    <p class="game-feedback-box" id="tapStatusMsg" contenteditable="true" data-edit-key="game4Msg">Ready when you are, Bonu!</p>
+                </div>
+
+                <div class="game-subcard">
+                    <div class="subcard-head">
+                        <h3 contenteditable="true" data-edit-key="game5Title">💜 Bora Heart Pop</h3>
+                        <span class="stat-pill">Popped: <strong id="heartPopCount">0</strong></span>
+                    </div>
+                    <p class="subcard-desc" contenteditable="true" data-edit-key="game5Desc">Pop floating Bora hearts &amp; stars whenever you want a cute break!</p>
+
+                    <div class="tap-arena" id="heartPopArena">
+                        <span class="arena-hint">Tap "Spawn Hearts" to pop floating Bora hearts!</span>
+                    </div>
+
+                    <div class="subcard-actions">
+                        <button type="button" class="bora-btn" id="spawnHeartsBtn">💜 Spawn Hearts</button>
+                        <button type="button" class="mini-btn" id="clearHeartsBtn">Clear</button>
+                    </div>
+                    <p class="game-feedback-box" id="heartPopMsg" contenteditable="true" data-edit-key="game5Msg">Borahae heart collector ready!</p>
+                </div>
+
+                <div class="game-subcard">
+                    <div class="subcard-head">
+                        <h3 contenteditable="true" data-edit-key="game6Title">🧋 Korean Cafe Order Match</h3>
+                        <span class="stat-pill">Served: <strong id="cafeServedCount">0</strong></span>
+                    </div>
+                    <p class="subcard-desc" contenteditable="true" data-edit-key="game6Desc">Serve the exact Korean treat requested on the order ticket!</p>
+
+                    <div class="cafe-ticket-box" id="cafeOrderTicket">Order: Tap "New Order" to start!</div>
+
+                    <div class="cafe-tray-grid" id="cafeTrayGrid">
+                        <button type="button" class="mini-btn cafe-item-btn" data-treat="🍓 Strawberry Milk">🍓 Strawberry Milk</button>
+                        <button type="button" class="mini-btn cafe-item-btn" data-treat="💜 Taro Boba">💜 Taro Boba</button>
+                        <button type="button" class="mini-btn cafe-item-btn" data-treat="🍡 Sweet Dango">🍡 Sweet Dango</button>
+                        <button type="button" class="mini-btn cafe-item-btn" data-treat="🍵 Matcha Latte">🍵 Matcha Latte</button>
+                    </div>
+
+                    <div class="subcard-actions">
+                        <button type="button" class="bora-btn" id="newCafeOrderBtn">📋 New Order</button>
+                    </div>
+                    <p class="game-feedback-box" id="cafeOrderMsg" contenteditable="true" data-edit-key="game6Msg">Match the treat button to the ticket!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card" id="doodleSection">
+            <span class="korean-tag" contenteditable="true" data-edit-key="doodleTag">🎨 그리기 보드 • DOODLING &amp; DRAW BTS CHARACTER</span>
+            <h2 contenteditable="true" data-edit-key="doodleTitle">Bonu's Doodling Area &amp; Draw a BTS Character</h2>
+            <p class="hint-text" contenteditable="true" data-edit-key="doodleHint">Draw freely or follow a BTS/BT21 character prompt, then save your art!</p>
+
+            <div class="draw-prompt-bar">
+                <span class="prompt-pill" id="drawPromptText" contenteditable="true" data-edit-key="drawPrompt">🎯 Prompt: Draw Tata's Heart Head ❤️</span>
+                <button type="button" class="mini-btn" id="nextDrawPromptBtn">🎲 Next Prompt</button>
+            </div>
+
+            <div class="sketch-toolbar">
+                <div class="swatch-group" aria-label="Colors">
+                    <button type="button" class="color-swatch active" data-color="#9333ea" style="background:#9333ea;"></button>
+                    <button type="button" class="color-swatch" data-color="#ec4899" style="background:#ec4899;"></button>
+                    <button type="button" class="color-swatch" data-color="#ef4444" style="background:#ef4444;"></button>
+                    <button type="button" class="color-swatch" data-color="#facc15" style="background:#facc15;"></button>
+                    <button type="button" class="color-swatch" data-color="#2e1f3e" style="background:#2e1f3e;"></button>
+                </div>
+
+                <label class="brush-size-label">
+                    Size
+                    <input type="range" id="brushSizeInput" min="2" max="18" value="5" />
+                </label>
+
+                <button type="button" class="tool-btn active" data-tool="pen">✏️ Pen</button>
+                <button type="button" class="tool-btn" data-tool="stamp" data-stamp="💜">💜</button>
+                <button type="button" class="tool-btn" data-tool="stamp" data-stamp="🐰">🐰</button>
+                <button type="button" class="tool-btn" data-tool="stamp" data-stamp="🎤">🎤</button>
+                <button type="button" class="tool-btn" data-tool="stamp" data-stamp="🍰">🍰</button>
+            </div>
+
+            <div class="canvas-frame">
+                <canvas id="cuteCanvas" width="760" height="350"></canvas>
+            </div>
+
+            <div class="sketch-actions">
+                <button type="button" id="clearCanvasBtn" class="mini-btn">🧹 Clear Board</button>
+                <button type="button" id="syncCanvasBtn" class="mini-btn">💾 Save Sketch</button>
+                <button type="button" id="saveCanvasBtn" class="bora-btn">💾 Save Drawing PNG</button>
+            </div>
+        </section>
+
+        <section class="section-card" id="memoryWallSection">
+            <span class="korean-tag" contenteditable="true" data-edit-key="memoryTag">📸 우리의 사진 • BONU &amp; ME POLAROIDS</span>
+            <h2 contenteditable="true" data-edit-key="memoryTitle">Bonu &amp; Me Memory Wall</h2>
+            <p class="hint-text" contenteditable="true" data-edit-key="memoryHint">Tap any photo to zoom, double-tap for a heart, edit any caption, or upload a new photo below!</p>
+
+            <div class="photo-uploader-bar">
+                <input type="file" id="photoFileInput" accept="image/*" class="hidden" />
+                <button type="button" id="choosePhotoBtn" class="mini-btn">📷 Choose Photo</button>
+                <input type="text" id="photoCaptionInput" placeholder="Write a caption for Bonu..." />
+                <button type="button" id="addPhotoBtn" class="bora-btn">Add Polaroid</button>
+            </div>
+            <p id="photoUploadStatus" class="upload-status"></p>
+
+            <div class="gallery" id="memoriesGallery">
+                <figure class="polaroid-card tilt-left" data-id="mem-0">
+                    <div class="tape"></div>
+                    <img src="bonu%20and%20my-images/Screenshot%202026-12-16%20134504.png" alt="Bonu Memory 1" class="zoomable" loading="lazy" />
+                    <figcaption contenteditable="true" data-edit-key="memCap0">First trip Garpanchkot &amp; favourite memories! ⛰️💜</figcaption>
+                </figure>
+
+                <figure class="polaroid-card tilt-right" data-id="mem-1">
+                    <div class="tape"></div>
+                    <img src="bonu%20and%20my-images/Screenshot%202026-12-16%20134516.png" alt="Bonu Memory 2" class="zoomable" loading="lazy" />
+                    <figcaption contenteditable="true" data-edit-key="memCap1">Best sibling duo — chaotic since day one. 🐰</figcaption>
+                </figure>
+
+                <figure class="polaroid-card tilt-left-small" data-id="mem-2">
+                    <div class="tape"></div>
+                    <img src="bonu%20and%20my-images/Screenshot%202026-12-16%20134527.png" alt="Bonu Memory 3" class="zoomable" loading="lazy" />
+                    <figcaption contenteditable="true" data-edit-key="memCap2">Sweetest laughs &amp; good energy only. ✨</figcaption>
+                </figure>
+
+                <figure class="polaroid-card tilt-right-small" data-id="mem-3">
+                    <div class="tape"></div>
+                    <img src="bonu%20and%20my-images/Screenshot%202026-12-16%20134538.png" alt="Bonu Memory 4" class="zoomable" loading="lazy" />
+                    <figcaption contenteditable="true" data-edit-key="memCap3">Another core memory in our scrapbook. 💜</figcaption>
+                </figure>
+
+                <figure class="polaroid-card tilt-left" data-id="mem-4">
+                    <div class="tape"></div>
+                    <img src="bonu%20and%20my-images/Screenshot%202026-12-16%20134550.png" alt="Bonu Memory 5" class="zoomable" loading="lazy" />
+                    <figcaption contenteditable="true" data-edit-key="memCap4">Always cheering for you, Bonu! 🌸</figcaption>
+                </figure>
+
+                <figure class="polaroid-card tilt-right" data-id="mem-5">
+                    <div class="tape"></div>
+                    <img src="bonu%20and%20my-images/Screenshot%202026-12-16%20134600.png" alt="Bonu Memory 6" class="zoomable" loading="lazy" />
+                    <figcaption contenteditable="true" data-edit-key="memCap5">More trips, cakes &amp; adventures ahead! 🎂</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section-card" id="secretNoteSection">
+            <span class="korean-tag" contenteditable="true" data-edit-key="noteTag">💌 보누에게 • SECRET NOTE</span>
+            <h2 contenteditable="true" data-edit-key="noteTitle">A Little Note For You, Bonu</h2>
+            <p class="hint-text" contenteditable="true" data-edit-key="noteHint">Tap the envelope to open (and click inside any text to edit live):</p>
+
+            <div class="envelope-container" id="envelopeBox">
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="heart-seal">💜</div>
+                    <div class="letter-preview">Tap to Open Letter</div>
+                </div>
+
+                <div class="letter-content" id="letterContent">
+                    <h3 id="letterHeading" contenteditable="true" data-edit-key="letterHeading">Dear Bonu,</h3>
+                    <p id="letterBody1" contenteditable="true" data-edit-key="letterBody1">
+                        From our Garpanchkot trip to every laugh, song, and snack run, having you as my sister is the best thing ever.
+                    </p>
+                    <p id="letterBody2" contenteditable="true" data-edit-key="letterBody2">
+                        Borahae, Bonu! Always in your corner 💜
+                    </p>
+                    <p class="signature" id="letterSignature" contenteditable="true" data-edit-key="letterSignature">— Forever yours</p>
+
+                    <div class="letter-actions">
+                        <button type="button" id="saveLetterBtn" class="mini-btn">Save Note</button>
+                        <button type="button" id="closeLetterBtn" class="close-letter-btn">Close</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-controls">
+                <button type="button" id="showerBtn" class="bora-btn">💜 Launch Borahae Shower</button>
+                <button type="button" id="soundToggleBtn" class="mini-btn">🔊 Cute Chimes: ON</button>
+            </div>
+        </section>
+    </main>
+
+    <div class="lightbox hidden" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img id="lightboxImg" src="" alt="" />
+        <p id="lightboxCaption"></p>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA2mt7ZdoPLkZP5wsWmC4PZuLO_wweMsl0",
+            authDomain: "bonu-bora-world.firebaseapp.com",
+            projectId: "bonu-bora-world",
+            storageBucket: "bonu-bora-world.firebasestorage.app",
+            messagingSenderId: "387933027390",
+            appId: "1:387933027390:web:6d4085e54f235fe132256f",
+            measurementId: "G-PHN6T3MFLJ"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const worldDocRef = doc(db, "boraWorld", "main");
+
+        window.boraCloud = {
+            async load() {
+                const snap = await getDoc(worldDocRef);
+                return snap.exists() ? snap.data().payload : null;
+            },
+            async save(payload) {
+                await setDoc(worldDocRef, { payload, updatedAt: Date.now() }, { merge: true });
+            },
+            subscribe(cb) {
+                return onSnapshot(worldDocRef, (snap) => {
+                    if (snap.exists() && snap.data().payload) {
+                        cb(snap.data().payload);
+                    }
+                });
+            }
+        };
+
+        window.dispatchEvent(new CustomEvent("bora-cloud-ready"));
+    </script>
+    <script src="script.js" defer></script>
+</body>
+</html>
